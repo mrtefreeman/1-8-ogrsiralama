@@ -50,7 +50,7 @@ void sirala(struct Ogrenci ogr[], int n) {
     for (int i = 0; i < n; i++) {
         for (int j = 0; j < n - 1; j++) { //j < n - 1 kullanmamızın sebebi her elemandan sonraki elemana bakarak sıralama yapmamız. Sondaki elemanın sonrasında bir eleman olmadığı için eleman sayısından 1 çıkartıyoruz.
             if (ogr[j].devam < ogr[j+1].devam) { /* Burdan sonrası bubble sort'a ait. Küçüktür işareti kullanılmasının sebebi "eğer n. eleman (n+1). elemandan küçükse ikisini yer değiştir" demek için.
-                Bu yolla küçük olanları dizinin sonuna büyük olanlarıysa dizinin başına getirerek büyükten küçüğe sıralama yapmış oluruz. */
+                Bu yolla küçük olanları dizinin sonuna büyük olanlarıysa dizinin başına getirerek büyükten küçüğe sıralama yapmış oluruz */
                 t = ogr[j];
                 ogr[j] = ogr[j+1];
                 ogr[j+1] = t;
