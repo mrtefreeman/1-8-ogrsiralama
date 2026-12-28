@@ -1,4 +1,5 @@
 #include <stdio.h>
+#include <stdlib.h>
 
 #define MEVCUT 27 //
 
@@ -9,7 +10,7 @@ struct Ogrenci { //Ödevde istendiği formatta bir structure tanımı.
     int devam;
 };
 
-//Maind fonksiyonundan önce bir sürü kod olmasın ve temiz gözüksün diye burda prototip tanımladık.
+//Main fonksiyonundan önce bir sürü kod olmasın ve temiz gözüksün diye burda prototip tanımladık.
 //Görüldüğü üzere bütün fonksiyonlar argüman olarak Ogrenci yapısı altında tanımlanmış bir dizi almaktadır. Çünkü yapacağımız bütün işlemler bu öğrenci dizisi üzerinden ilerleyecek.
 void ekle(struct Ogrenci ogr[], int n);
 void sirala(struct Ogrenci ogr[], int n);
@@ -37,6 +38,10 @@ int main() {
 void ekle(struct Ogrenci ogr[], int n) {
 
     FILE *d = fopen("devam.txt", "r"); //fopen ile "devam.txt"i açmak istediğimizi belirtip sonra "r" yani read modunda açıyoruz. Böylece satır satır okuyabileceğiz.
+    if (d == NULL) {
+        printf("devam.txt acilamadi");
+        exit(1);
+    }
     for (int i = 0; i < n; i++) {
         fscanf(d, "%s %s %s %d", ogr[i].no, ogr[i].soyad, ogr[i].ad, &ogr[i].devam); //fscanf kullanarak dosyadan veri alıyoruz ve sıra sıra for döngüsü sayesinde yapı dizisinin içine aktarıyoruz.
     }
@@ -48,7 +53,7 @@ void sirala(struct Ogrenci ogr[], int n) {
 
     struct Ogrenci t; //Bubble Sortta yer değiştirme yapacağımız için geçici bir Ogrenci struct'ı tanımlıyoruz.
     for (int i = 0; i < n; i++) {
-        for (int j = 0; j < n - 1; j++) { //j < n - 1 kullanmamızın sebebi her elemandan sonraki elemana bakarak sıralama yapmamız. Sondaki elemanın sonrasında bir eleman olmadığı için eleman sayısından 1 çıkartıyoruz.
+        for (int j = 0; j < n - 1 - i; j++) { //j < n - 1 kullanmamızın sebebi her elemandan sonraki elemana bakarak sıralama yapmamız. Sondaki elemanın sonrasında bir eleman olmadığı için eleman sayısından 1 çıkartıyoruz.
             if (ogr[j].devam < ogr[j+1].devam) { /* Burdan sonrası bubble sort'a ait. Küçüktür işareti kullanılmasının sebebi "eğer n. eleman (n+1). elemandan küçükse ikisini yer değiştir" demek için.
                 Bu yolla küçük olanları dizinin sonuna büyük olanlarıysa dizinin başına getirerek büyükten küçüğe sıralama yapmış oluruz */
                 t = ogr[j];
@@ -63,6 +68,10 @@ void sirala(struct Ogrenci ogr[], int n) {
 void yazdir(struct Ogrenci ogr[], int n) {
 
     FILE *d = fopen("sirali.txt", "w"); //önce açacağımız dosya olan  "sirali.txt"i belirtip sontasında "w" yani write modunda dosyayı açıyoruz çünkü içerisine veri yazacağız.
+    if (d == NULL) {
+        printf("sirali.txt acilamadi");
+        exit(1);
+    }
     for (int i = 0; i < n; i++) {
         fprintf(d,"%s %s %s %d\n", ogr[i].no, ogr[i].soyad, ogr[i].ad, ogr[i].devam);
     }
@@ -76,4 +85,3 @@ void ekleKontrol(struct Ogrenci ogr[], int n) { //Soruyla herhangi bir alakası 
         printf("%s %s %s %d\n", ogr[i].no, ogr[i].soyad, ogr[i].ad, ogr[i].devam);
     }
 }
-
