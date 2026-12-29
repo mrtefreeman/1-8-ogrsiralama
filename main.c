@@ -1,7 +1,7 @@
 #include <stdio.h>
-#include <stdlib.h>
+#include <stdlib.h> //Bu kütüphaneyi "exit" fonksiyonunu kullanmak için açtık.
 
-#define MEVCUT 27 //
+#define MEVCUT 27
 
 struct Ogrenci { //Ödevde istendiği formatta bir structure tanımı.
     char no[20];
@@ -21,13 +21,13 @@ void ekleKontrol(struct Ogrenci ogr[], int n); //Ödevden bağımsız olarak "ek
 
 int main() {
 
-    struct Ogrenci ogr[MEVCUT];
-    ekle(ogr, MEVCUT);
-    ekleKontrol(ogr, MEVCUT);
+    struct Ogrenci ogr[MEVCUT]; //Önce struct'ı main içerisinde tanımlama
+    ekle(ogr, MEVCUT); //Dosyadan koda dizi aktarma
+    ekleKontrol(ogr, MEVCUT); //Doğru akratırldı mı diye kontrol etmek için ekrana yazdırma.
     printf("\n");
-    sirala(ogr, MEVCUT);
-    ekleKontrol(ogr, MEVCUT);
-    yazdir(ogr, MEVCUT);
+    sirala(ogr, MEVCUT); //Büyükten küçüğe sıralama
+    ekleKontrol(ogr, MEVCUT); //Doğru sıraladı mı diye kontrol etmek için tekrar ekrana yazdırma
+    yazdir(ogr, MEVCUT); //Sıralı listeyi dosyaya yazdırma
     printf("\n");
 
 }
