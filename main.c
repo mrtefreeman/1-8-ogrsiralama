@@ -15,7 +15,7 @@ struct Ogrenci { //Ödevde istendiği formatta bir structure tanımı.
 void ekle(struct Ogrenci ogr[], int n);
 void sirala(struct Ogrenci ogr[], int n);
 void yazdir(struct Ogrenci ogr[], int n);
-void ekleKontrol(struct Ogrenci ogr[], int n); //Ödevden bağımsız olarak "ekle" fonksiyonunun doğru çalışıp çalışmadığını çıktı olarak görmek için bi fonksiyon yazdım. (Baya da işe yaradı :D)
+void listeKontrol(struct Ogrenci ogr[], int n); //Ödevden bağımsız olarak "ekle" ve "yazdir" fonksiyonunun doğru çalışıp çalışmadığını çıktı olarak görmek için bi fonksiyon yazdım. (Baya da işe yaradı :D)
 
 //Main
 
@@ -23,10 +23,10 @@ int main() {
 
     struct Ogrenci ogr[MEVCUT]; //Önce struct'ı main içerisinde tanımlama
     ekle(ogr, MEVCUT); //Dosyadan koda dizi aktarma
-    ekleKontrol(ogr, MEVCUT); //Doğru akratırldı mı diye kontrol etmek için ekrana yazdırma.
+    listeKontrol(ogr, MEVCUT); //Doğru akratırldı mı diye kontrol etmek için ekrana yazdırma
     printf("\n");
     sirala(ogr, MEVCUT); //Büyükten küçüğe sıralama
-    ekleKontrol(ogr, MEVCUT); //Doğru sıraladı mı diye kontrol etmek için tekrar ekrana yazdırma
+    listeKontrol(ogr, MEVCUT); //Doğru sıraladı mı diye kontrol etmek için ekrana yazdırma
     yazdir(ogr, MEVCUT); //Sıralı listeyi dosyaya yazdırma
     printf("\n");
 
@@ -79,7 +79,7 @@ void yazdir(struct Ogrenci ogr[], int n) {
 }
 
 //Liste doğru aktarıldı mı diye kontrol etmek için yapı dizisini ekrana yazdırma
-void ekleKontrol(struct Ogrenci ogr[], int n) { //Soruyla herhangi bir alakası yok sadece ödevi hazırlarken liste doğru aktarıldı mı aktarılmadı mı kontrol etmem için bir fonksiyon yazdım.
+void listeKontrol(struct Ogrenci ogr[], int n) { //Soruyla herhangi bir alakası yok sadece ödevi hazırlarken liste doğru aktarıldı mı aktarılmadı mı kontrol etmem için bir fonksiyon yazdım.
 
     for (int i = 0; i < n; i++) {
         printf("%s %s %s %d\n", ogr[i].no, ogr[i].soyad, ogr[i].ad, ogr[i].devam);
